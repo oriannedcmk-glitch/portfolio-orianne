@@ -80,4 +80,17 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.appendChild(overlay);
     }
   });
+
+  // Accueil : arrivée directement sur la présentation (photo et nom), sous la bannière.
+  // Pas sur un retour arrière ou un rechargement, pour garder la position du visiteur.
+  const presentation = document.querySelector(".hero");
+  const navEntry = performance.getEntriesByType("navigation")[0];
+  if (presentation && !location.hash && window.scrollY === 0 &&
+      (!navEntry || navEntry.type === "navigate")) {
+    const navHeight = document.querySelector(".navbar").offsetHeight;
+    window.scrollTo({
+      top: presentation.getBoundingClientRect().top + window.scrollY - navHeight,
+      behavior: "instant",
+    });
+  }
 });
