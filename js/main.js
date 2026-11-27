@@ -10,6 +10,14 @@ document.addEventListener("DOMContentLoaded", () => {
         navLinks.classList.contains("open")
       );
     });
+
+    // Menu mobile : on le referme après un clic sur un lien (utile pour les sections de Travaux)
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
   }
 
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
