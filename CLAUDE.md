@@ -51,6 +51,10 @@ de domaine personnalisé.
 - Cible : GitHub Pages, Netlify ou Vercel — gratuit, fiable, sans publicité, domaine personnalisé
   possible en option (achat séparé du nom de domaine).
 - Pas de build complexe attendu si HTML/CSS/JS vanilla.
+- GitHub Pages met `css/style.css` et `js/main.js` en cache côté navigateur (environ 10 min) :
+  après toute modification de l'un de ces fichiers, changer le paramètre de version
+  (`?v=AAAAMMJJ`) dans les liens des 7 pages HTML, sinon les visiteurs peuvent voir les nouvelles
+  pages avec l'ancienne mise en page.
 
 ## À clarifier / décisions en attente
 
