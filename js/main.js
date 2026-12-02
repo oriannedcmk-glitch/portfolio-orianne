@@ -10,6 +10,14 @@ document.addEventListener("DOMContentLoaded", () => {
         navLinks.classList.contains("open")
       );
     });
+
+    // Menu mobile : on le referme après un clic sur un lien (utile pour les sections de Travaux)
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
   }
 
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
@@ -80,4 +88,17 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.appendChild(overlay);
     }
   });
+
+  // Accueil : arrivée directement sur la présentation (photo et nom), sous la bannière.
+  // Pas sur un retour arrière ou un rechargement, pour garder la position du visiteur.
+  const presentation = document.querySelector(".hero");
+  const navEntry = performance.getEntriesByType("navigation")[0];
+  if (presentation && !location.hash && window.scrollY === 0 &&
+      (!navEntry || navEntry.type === "navigate")) {
+    const navHeight = document.querySelector(".navbar").offsetHeight;
+    window.scrollTo({
+      top: presentation.getBoundingClientRect().top + window.scrollY - navHeight,
+      behavior: "instant",
+    });
+  }
 });

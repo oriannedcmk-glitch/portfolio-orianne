@@ -115,12 +115,12 @@ h1, h2, h3 {
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 32px;
+  gap: 24px;
 }
 
 .nav-links a {
   color: var(--color-text);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -149,6 +149,65 @@ h1, h2, h3 {
 .nav-links a.active {
   color: var(--color-heading);
   text-decoration: none;
+}
+
+/* Menu déroulant « Travaux » */
+.has-dropdown {
+  position: relative;
+}
+
+.caret {
+  font-size: 0.7em;
+  margin-left: 2px;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 230px;
+  list-style: none;
+  background: var(--color-white);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 8px 0;
+  z-index: 110;
+}
+
+/* zone invisible entre le lien et la liste, pour que le survol ne se coupe pas */
+.dropdown::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.has-dropdown:hover .dropdown,
+.has-dropdown:focus-within .dropdown {
+  display: block;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 20px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.dropdown a::after {
+  display: none;
+}
+
+.dropdown a:hover {
+  background: var(--color-accent-light);
+}
+
+.section-subtitle[id] {
+  scroll-margin-top: calc(var(--nav-height) + 16px);
 }
 
 .menu-toggle {
@@ -586,16 +645,22 @@ h1, h2, h3 {
   gap: 24px;
 }
 
+.page-title + .competences {
+  margin-top: 48px;
+}
+
 .competence {
   background: var(--color-accent-light);
   border-left: 3px solid var(--color-accent);
   border-radius: 4px;
   padding: 28px 32px;
-  text-align: left;
+  text-align: justify;
+  hyphens: auto;
   animation: fadeInUp 0.6s ease backwards;
 }
 
 .competence h3 {
+  text-align: left;
   font-size: 1.15rem;
   font-weight: 600;
   margin-bottom: 12px;
@@ -668,10 +733,12 @@ h1, h2, h3 {
 
 .travail-card-body {
   padding: 28px 24px;
-  text-align: left;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .travail-card-body h3 {
+  text-align: left;
   font-size: 1.15rem;
   font-weight: 600;
   margin-bottom: 12px;
@@ -686,6 +753,7 @@ h1, h2, h3 {
 }
 
 .travail-card-body .travail-card-meta {
+  text-align: left;
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -817,7 +885,7 @@ h1, h2, h3 {
 }
 
 /* ===== Responsive ===== */
-@media (max-width: 1180px) {
+@media (max-width: 1250px) {
   .menu-toggle {
     display: block;
   }
@@ -837,6 +905,29 @@ h1, h2, h3 {
 
   .nav-links.open {
     display: flex;
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+  }
+
+  .caret {
+    display: none;
+  }
+
+  .dropdown {
+    display: block;
+    position: static;
+    transform: none;
+    min-width: 0;
+    box-shadow: none;
+    padding: 8px 0 0 16px;
+  }
+
+  .dropdown::before {
+    display: none;
+  }
+
+  .dropdown a {
+    padding: 6px 0;
   }
 }
 
